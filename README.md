@@ -472,11 +472,6 @@ confirms. This local optimum, where avoiding the −100 crash is easier to learn
 landing bonus.
 
 
-
-
-
-
-
 ## Lab 3: Transformers and HuggingFace
 
 The lab builds a sentiment classifier on the
@@ -518,15 +513,15 @@ vector of the first token, `[CLS]`, is used as a summary of the whole sentence.
 ```python
 MODEL_NAME = "distilbert/distilbert-base-uncased"
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-model = AutoModel.from_pretrained(MODEL_NAME).to(device).eval()  # encoder without a classification head
+model = AutoModel.from_pretrained(MODEL_NAME).to(device).eval()
 
 samples = dataset["train"][:3]["text"]
 inputs = tokenizer(samples, padding=True, truncation=True, return_tensors="pt").to(device)
 with torch.no_grad():
     outputs = model(**inputs)
 
-print(outputs.last_hidden_state.shape)        # (3, tokens, 768)
-print(outputs.last_hidden_state[:, 0].shape)  # [CLS] vectors: (3, 768)
+print(outputs.last_hidden_state.shape)
+print(outputs.last_hidden_state[:, 0].shape)
 ```
 
 </details>
@@ -576,7 +571,7 @@ each batch to its longest sentence instead of the whole dataset to the longest o
 
 ```python
 def tokenize(batch):
-    return tokenizer(batch["text"], truncation=True)  # padding is done per batch by the collator
+    return tokenizer(batch["text"], truncation=True)
 
 
 tokenized = dataset.map(tokenize, batched=True)
@@ -679,7 +674,7 @@ best checkpoint is selected on accuracy rather than on loss.
 and learns a low-rank update $\Delta W = BA$ (rank $r = 8$) for the query and value projections of
 every attention layer. The classification head is new, so it is trained in full
 (`modules_to_save`). The training pipeline is the same as in Exercise 2: only the model, the learning
-rate (higher, 2e-4, as usual for LoRA) and the output folder change.
+rate and the output folder change.
 
 <details>
 <summary><b>LoRA configuration and training</b> (click to expand)</summary>
@@ -695,16 +690,12 @@ lora_config = LoraConfig(
     r=8,
     lora_alpha=16,
     lora_dropout=0.1,
-    target_modules=["q_lin", "v_lin"],                 # query and value projections
-    modules_to_save=["pre_classifier", "classifier"],  # the new head is trained in full
+    target_modules=["q_lin", "v_lin"],
+    modules_to_save=["pre_classifier", "classifier"],
 )
 peft_model = get_peft_model(base_model, lora_config)
 peft_model.print_trainable_parameters()
-# trainable params: 739,586 || all params: 67,694,596 || trainable%: 1.0925
 
-# Same TrainingArguments as Exercise 2, except for:
-#   output_dir="checkpoints/distilbert-lora-rotten-tomatoes", learning_rate=2e-4,
-#   run_name="distilbert_lora_r8" (W&B project "dla-lab3-es3.1")
 peft_trainer = Trainer(
     model=peft_model,
     args=peft_args,

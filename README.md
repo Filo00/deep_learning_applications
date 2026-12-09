@@ -32,7 +32,7 @@ command for your CUDA version on [pytorch.org](https://pytorch.org/get-started/l
   CIFAR-10 and Imagenette into `./data`, the ResNet-18 weights from torchvision, and Rotten Tomatoes
   and DistilBERT from the HuggingFace Hub.
 - Lab 2 imports the `src` package, so its notebook must be run from the root of the repository.
-
+- In these labs, Copilot inline was used as an aid during code writing, and wandb was used to record and track progress and results.
 
 
 ## Lab 1: Convolutional Neural Networks

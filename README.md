@@ -1,5 +1,40 @@
 # Deep Learning Applications: Laboratories
 
+## Overview
+
+This repository collects three laboratory projects exploring core areas of deep learning: residual learning in MLPs and convolutional networks, deep reinforcement learning with policy-gradient methods, and transfer learning and efficient fine-tuning of pre-trained Transformers. Each lab starts from a simple working baseline and then changes one design choice at a time documenting the results and what they reveal.
+
+---
+
+## Requirements
+
+To set up an environment (*check the `requirements.txt` file before*):
+
+`python -m venv venv`
+
+`source venv/bin/activate`
+
+`pip install -r requirements.txt`
+
+If you have an NVIDIA GPU, install the CUDA build of PyTorch instead of the default one, choosing the
+command for your CUDA version on [pytorch.org](https://pytorch.org/get-started/locally/), for example
+
+`pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126`
+
+**Notes**
+
+- **Lunar Lander** needs Box2D, installed through `gymnasium[box2d]`. Building it requires
+  [SWIG](https://www.swig.org/): if the installation fails, install it first (`pip install swig`, or
+  `sudo apt install swig` on Debian/Ubuntu) and run `pip install -r requirements.txt` again.
+- **Weights & Biases** is used to log the runs of Labs 1 and 3. Run `wandb login` once before
+  opening the notebooks, or set `WANDB_MODE=offline` to keep the logs local.
+- **Datasets and models are downloaded automatically** the first time they are used: MNIST,
+  CIFAR-10 and Imagenette into `./data`, the ResNet-18 weights from torchvision, and Rotten Tomatoes
+  and DistilBERT from the HuggingFace Hub.
+- Lab 2 imports the `src` package, so its notebook must be run from the root of the repository.
+
+
+
 ## Lab 1: Convolutional Neural Networks
 
 ### Exercise 1.1: A baseline MLP

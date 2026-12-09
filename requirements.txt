@@ -1,0 +1,26 @@
+# Core
+numpy>=1.24
+pandas>=1.5
+matplotlib>=3.7
+tqdm>=4.65
+
+# Deep learning (torchvision >= 0.17 is needed for the Imagenette dataset)
+torch>=2.1
+torchvision>=0.17
+
+# Reinforcement learning (Lab 2): CartPole rendering and LunarLander-v3 (Box2D)
+gymnasium[classic-control,box2d]>=1.0
+
+# Transformers (Lab 3)
+transformers>=4.46
+datasets>=2.19
+accelerate>=0.26
+peft>=0.10
+scikit-learn>=1.3
+
+# Experiment tracking (Labs 1 and 3)
+wandb>=0.16
+
+# Notebooks
+jupyter
+ipykernel

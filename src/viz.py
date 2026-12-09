@@ -32,7 +32,7 @@ def animate_episode(env_name, policy=None, interval=20):
         return [img]
 
     anim = animation.FuncAnimation(fig, update, frames=len(frames), interval=interval)
-    plt.close(fig)  # evita che sotto l'animazione compaia anche la figura statica
+    plt.close(fig)
     return HTML(anim.to_jshtml())
 
 

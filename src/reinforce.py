@@ -41,10 +41,6 @@ def evaluate_policy(env, policy, M):
 def reinforce(env, policy, num_episodes=1000, gamma=0.99, lr=1e-2, N=25, M=10,
               standardize=True, value_net=None):
     """
-    REINFORCE con due baseline opzionali:
-      - value_net: rete che stima v(s), allenata per regressione sui return; il peso di ogni step
-        diventa G_t - v(s_t) invece di G_t;
-      - standardize=True: standardizza i pesi (G_t, oppure G_t - v(s_t)) all'interno dell'episodio.
     Ogni N episodi di training la policy viene valutata su M episodi.
     Restituisce gli episodi di valutazione, il reward totale medio e la lunghezza media.
     """
@@ -60,12 +56,12 @@ def reinforce(env, policy, num_episodes=1000, gamma=0.99, lr=1e-2, N=25, M=10,
 
         if value_net is not None:
             values = value_net(states)
-            weights = returns - values.detach()  # detach: la loss della policy non deve aggiornare la value network
+            weights = returns - values.detach()
             value_optimizer.zero_grad()
             F.mse_loss(values, returns).backward()
             value_optimizer.step()
 
-        if standardize and len(weights) > 1:  # con un solo step la deviazione standard non e' definita
+        if standardize and len(weights) > 1:
             weights = (weights - weights.mean()) / (weights.std() + 1e-8)
 
         loss = -(log_probs * weights).mean()
